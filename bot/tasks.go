@@ -43,6 +43,8 @@ var effectsMap = map[string]struct{}{
 	"ts": {},
 	"ga": {},
 	"tr": {},
+	"rv": {},
+	"wa": {},
 }
 
 func (b *Bot) isCommand(msg string) (TaskType, bool) {

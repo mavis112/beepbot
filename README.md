@@ -9,10 +9,10 @@ Inspired by `funnebot` by `@Chazoshtare`
 beepbot is an interactive Twitch sound bot that plays custom sounds, generates TTS voices in multiple languages, and applies audio effects.
 
 > [!NOTE]
-> **New Effect (v1.7.0):** Added Reverb (`rv`).
+> **New Effect (v1.8.0):** Added the Wah Pedal effect (`wa`).
 
 > [!NOTE]
-> **Support for funnebot command syntax (v1.6.2):** Added full support for funnebot command syntax. Also, a protective hyphen rule has been introduced for the original syntax to prevent accidental sound playback inside TTS text. [Read more](#hyphen-rule-en)
+> **New Effect (v1.7.0):** Added Reverb (`rv`).
 
 ---
 
@@ -103,6 +103,7 @@ Viewers can modify any sound or TTS by adding parameters separated by a hyphen `
 | `rv` | Reverb | — | Applies a reverb effect. |
 | `vb` | Vibrato | — | Applies a pitch-vibrating effect. |
 | `rm[value]` | Ring Modulation | 1 - 100 | Applies a metallic, robotic ring effect (Default: `50` for plain `rm`, or append a number: `rm20` - deeper, `rm80` - brighter). |
+| `wa` | Wah Pedal | — | Applies a classic guitar wah effect (Cry Baby style). |
 | `ts` | Tape Stop | — | Smoothly decelerates and pitches down the end of the sound (like stopping a cassette player). |
 | `ga` | Gacha | — | Randomly adds unused effects. The number of added effects depends on how many you already specified (if you have already specified 3 or more, no effects are added unless you trigger a rare 5% jackpot, which adds 1 more). |
 | `tr` | Translate | — | **TTS only.** Translates the text into the target language (e.g., `ru-tr hello`). |
@@ -145,11 +146,10 @@ Viewers can modify any sound or TTS by adding parameters separated by a hyphen `
 beepbot — это интерактивный Twitch-бот, который позволяет проигрывать звуковые файлы, озвучивать текст на разных языках и накладывать аудиоэффекты.
 
 > [!NOTE]
-> **Новых эффект (v1.7.0):** Добавлен Reverb (`rv`).
-
+> **Новый эффект (v1.8.0):** Добавлен эффект Wah Pedal (`wa`).
 
 > [!NOTE]
-> **Поддержка синтаксиса команд funnebot (v1.6.2):** Добавлена полная поддержка синтаксиса команд funnebot. Также для оригинального синтаксиса введено защитное правило дефиса для предотвращения ложного запуска звуков внутри текста TTS. [Подробнее](#hyphen-rule-ru)
+> **Новый эффект (v1.7.0):** Добавлен Reverb (`rv`).
 
 ---
 
@@ -240,6 +240,7 @@ beepbot — это интерактивный Twitch-бот, который по
 | `rv` | Reverb | — | Эффект реверберации. |
 | `vb` | Vibrato | — | Эффект плавного дрожания частоты. |
 | `rm[число]` | Ring Modulation | 1 - 100 | Добавляет металлический, роботизированный резонанс (по умолчанию: `50` при вводе `rm`, либо добавьте число: `rm20` — глубже, `rm80` — ярче). |
+| `wa` | Wah Pedal | — | Эффект гитарной «квакушки» (в стиле Cry Baby). |
 | `ts` | Tape Stop | — | Плавно замедляет скорость и высоту тона в самом конце звука (эффект остановки кассетного плеера). |
 | `ga` | Gacha | — | Случайно добавляет неиспользованные эффекты. Количество зависит от того, сколько эффектов уже применено к звуку (если применено 3 или более, то не добавится ничего, кроме редкого 5% шанса сорвать джекпот и получить +1 эффект). |
 | `tr` | Translate | — | **Только для TTS.** Переводит текст на указанный язык (например, `ru-tr hello`). |
