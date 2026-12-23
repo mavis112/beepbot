@@ -21,6 +21,7 @@ type SoundWithParam struct {
 	earRape         bool
 	delay           bool
 	reverb          bool
+	wah             bool
 	vibrato         bool
 	ringMod         int
 	tapeStop        bool
@@ -42,6 +43,7 @@ func CreateSoundWithParam(sounds string, effects string, trackBuffer map[string]
 		delay:           false,
 		reverb:          false,
 		vibrato:         false,
+		wah:             false,
 		ringMod:         0,
 		tapeStop:        false,
 		gacha:           false,
@@ -156,9 +158,10 @@ func parseParam(soundWithParam *SoundWithParam, params []string) {
 			soundWithParam.delay = true
 		case "rv":
 			soundWithParam.reverb = true
+		case "wa":
+			soundWithParam.wah = true
 		case "vb":
 			soundWithParam.vibrato = true
-
 		case "rm":
 			ringMod, err := strconv.ParseInt(string(p[2:]), 10, 64)
 			if err != nil {
@@ -193,7 +196,7 @@ func parseParam(soundWithParam *SoundWithParam, params []string) {
 
 func (s *SoundWithParam) applyRandomEffects(isErOn bool) {
 	appliedC := 0
-	candidates := make([]string, 0, 10)
+	candidates := make([]string, 0, 11)
 	if s.reversed {
 		appliedC++
 	} else {
@@ -225,6 +228,11 @@ func (s *SoundWithParam) applyRandomEffects(isErOn bool) {
 		appliedC++
 	} else {
 		candidates = append(candidates, "reverb")
+	}
+	if s.wah {
+		appliedC++
+	} else {
+		candidates = append(candidates, "wah")
 	}
 	if s.vibrato {
 		appliedC++
@@ -281,6 +289,8 @@ func (s *SoundWithParam) applyRandomEffects(isErOn bool) {
 			s.reverb = true
 		case "vibrato":
 			s.vibrato = true
+		case "wah":
+			s.wah = true
 		case "ringMod":
 			s.ringMod = rand.IntN(91) + 10
 		case "tapeStop":
@@ -398,6 +408,9 @@ func CreateStreamerWithParameter(s *SoundWithParam, trackBuffer map[string]*beep
 	}
 	if s.ringMod != 0 {
 		streamer = applyRingMod(streamer, s.ringMod)
+	}
+	if s.wah {
+		streamer = applyWah(streamer)
 	}
 	if s.speedRatio != 100 {
 		streamer = beep.ResampleRatio(3, float64(s.speedRatio)/100.0, streamer)
